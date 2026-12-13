@@ -20,6 +20,7 @@ export function createPostgresStore(pool) {
     async listTasks(filters = noFilters) {
       const query = buildListTasksQuery(filters);
       const result = await pool.query(query);
+      console.table(result.rows);
       return result.rows;
     },
 

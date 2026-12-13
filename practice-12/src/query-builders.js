@@ -22,7 +22,8 @@ export function buildListTasksQuery({ completed, priority, categoryId, q } = {})
     conditions.push(`title ILIKE $${values.length} ESCAPE '\\'`);
   }
   const where = conditions.length ? ` WHERE ${conditions.join(' AND ')}` : '';
-  return { text: `SELECT ${taskColumns} FROM public.tasks${where} ORDER BY id`, values };
+  const text = `SELECT ${taskColumns} FROM public.tasks${where} ORDER BY id`;
+  return { text, values };
 }
 
 export function buildUpdateTaskQuery(id, changes) {
